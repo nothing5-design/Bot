@@ -1,0 +1,15 @@
+app = "whatsapp-pairing-server"
+primary_region = "iad"
+
+[build]
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 1
+
+[mounts]
+  source = "wa_sessions"
+  destination = "/app/auth_sessions"
